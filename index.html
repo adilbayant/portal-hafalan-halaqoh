@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Portal Hafalan &amp; Halaqoh Ngaji Pagi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0057FF;
+      --primary-dark: #0042C2;
+      --primary-soft: #E8F0FE;
+      --bg: #F4F7FC;
+      --surface: #FFFFFF;
+      --navy: #0B192C;
+      --muted: #5A6B82;
+      --border: #DCE5F2;
+      --green: #059669;
+      --green-soft: #D1FAE5;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --rose: #DC2626;
+      --rose-soft: #FEE2E2;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: 84px;
+      position: relative;
+    }
+    .hidden { display: none !important; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-title { font-size: 0.96rem; font-weight: 800; color: var(--navy); }
+    .topbar-sub { font-size: 0.74rem; color: var(--muted); }
+    .content { padding: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.04);
+    }
+    .hero-login {
+      background: linear-gradient(135deg, #003DB8 0%, #0057FF 65%, #2B7AFF 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+    }
+    .hero-login h1 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+    .hero-login p { font-size: 0.82rem; color: #E8F0FE; line-height: 1.5; }
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--primary-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .role-tab {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 9px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .role-tab.active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--navy);
+      background: #FFFFFF;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+    .input[readonly] { background: var(--primary-soft); font-weight: 700; color: var(--primary-dark); }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); }
+    .btn-outline {
+      width: auto;
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      font-size: 0.76rem;
+      border-radius: 10px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .stat-label { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+    .stat-val { font-size: 1.25rem; font-weight: 800; margin-top: 4px; color: var(--navy); }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .kat-btn {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .kat-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .absen-row {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .absen-row:last-child { border-bottom: none; }
+    .absen-pills { display: flex; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
+    .ab-pill {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ab-pill.active-H { background: var(--green); color: #FFFFFF; border-color: var(--green); }
+    .ab-pill.active-T { background: var(--amber); color: #FFFFFF; border-color: var(--amber); }
+    .ab-pill.active-I { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .ab-pill.active-S, .ab-pill.active-A { background: var(--rose); color: #FFFFFF; border-color: var(--rose); }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .b-green { background: var(--green-soft); color: var(--green); }
+    .b-rose { background: var(--rose-soft); color: var(--rose); }
+    .b-blue { background: var(--primary-soft); color: var(--primary-dark); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px 10px;
+      z-index: 40;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 6px 2px;
+      cursor: pointer;
+    }
+    .nav-item.active { color: var(--primary); }
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      max-width: 92vw;
+      box-shadow: 0 8px 24px rgba(11, 25, 44, 0.22);
+    }
+    .toast.ok { background: var(--green); }
+    .toast.err { background: var(--rose); }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- TOPBAR SAAT SUDAH LOGIN -->
+  <header id="appHeader" class="topbar hidden">
+    <div>
+      <div id="hdrTitle" class="topbar-title">Portal Hafalan &amp; Halaqoh</div>
+      <div id="hdrSub" class="topbar-sub">-</div>
+    </div>
+    <button class="btn-outline" onclick="logout()">Keluar</button>
+  </header>
+
+  <!-- 1. HALAMAN LOGIN -->
+  <section id="viewLogin" class="content">
+    <div class="hero-login">
+      <div style="font-size:0.72rem;font-weight:700;opacity:.9;margin-bottom:4px;" id="instansiLabel">PONDOK PESANTREN TAHFIDZ</div>
+      <h1 id="portalTitleLabel">Portal Hafalan &amp; Halaqoh Ngaji Pagi</h1>
+      <p>Pencatatan absen halaqoh pagi, setoran ziyadah, muroja'ah otomatis (5 / 10 / 20 hal), tasmi' 1 juz, serta pemantauan setoran harian per kelompok.</p>
+    </div>
+
+    <div class="card">
+      <div class="role-tabs">
+        <button class="role-tab active" onclick="selectLoginRole('USTADZ', this)">Ustadz</button>
+        <button class="role-tab" onclick="selectLoginRole('WALI', this)">Wali Santri</button>
+        <button class="role-tab" onclick="selectLoginRole('KOORDINATOR', this)">Koordinator</button>
+      </div>
+
+      <div id="loginIdWrap" class="field">
+        <label id="loginIdLabel">ID Login Ustadz</label>
+        <input id="loginIdInput" type="text" class="input" placeholder="contoh: ustadz.ahmad" />
+      </div>
+      <div class="field">
+        <label id="loginPwLabel">Sandi Akses</label>
+        <input id="loginPwInput" type="password" class="input" placeholder="Masukkan sandi..." onkeydown="if(event.key==='Enter') doLogin()" />
+      </div>
+      <button id="btnLogin" class="btn btn-primary" onclick="doLogin()">Masuk ke Portal</button>
+    </div>
+  </section>
+
+  <!-- 2. DASHBOARD & ABSEN HALAQOH PAGI (USTADZ / KOORDINATOR) -->
+  <section id="viewAbsen" class="content hidden">
+    <div class="card">
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="field" style="margin-bottom:0;">
+          <label>Tanggal</label>
+          <input id="absTanggal" type="date" class="input" onchange="loadUstadzBoard()" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Halaqoh</label>
+          <select id="absHalaqoh" class="select" onchange="loadUstadzBoard()"></select>
+        </div>
+      </div>
+      <button class="btn btn-soft" onclick="markAllHadir()">✓ Tandai Semua Hadir</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="stat-card"><div class="stat-label">Hadir Pagi</div><div id="sumHadir" class="stat-val" style="color:var(--green);">0</div></div>
+      <div class="stat-card"><div class="stat-label">Sudah Setor Hari Ini</div><div id="sumSetor" class="stat-val" style="color:var(--primary);">0</div></div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:0.9rem;font-weight:800;margin-bottom:6px;">Absen Halaqoh Ngaji Pagi</div>
+      <div id="absenList"></div>
+      <button class="btn btn-primary" style="margin-top:12px;" onclick="submitAbsen()">Simpan Absensi Halaqoh</button>
+    </div>
+  </section>
+
+  <!-- 3. INPUT SETORAN HAFALAN -->
+  <section id="viewSetoran" class="content hidden">
+    <div class="card">
+      <div style="font-size:0.95rem;font-weight:800;margin-bottom:12px;">Input Setoran Hafalan</div>
+      <div class="field">
+        <label>Pilih Santri</label>
+        <select id="setSantri" class="select"></select>
+      </div>
+      <div class="field">
+        <label>Tanggal Setoran</label>
+        <input id="setTanggal" type="date" class="input" />
+      </div>
+      <div class="field">
+        <label>Kategori Setoran</label>
+        <div id="kategoriPills" class="pill-group"></div>
+      </div>
+      <div class="field">
+        <label id="rentangLabel">Rentang Halaman / Ayat (Wajib untuk Ziyadah)</label>
+        <input id="setRentang" type="text" class="input" placeholder="Contoh: QS. Al-Baqarah: 142-145 / Hal. 12-13" />
+      </div>
+      <div class="field">
+        <label id="jmlHalLabel">Jumlah Halaman</label>
+        <input id="setJmlHal" type="number" step="0.5" min="0.5" class="input" placeholder="0.5, 1, 1.5, 2..." />
+      </div>
+      <div class="field">
+        <label>Catatan Ustadz / Kelancaran (Opsional)</label>
+        <textarea id="setCatatan" class="textarea" rows="2" placeholder="Lancar, makhraj baik, perbaiki dengung..."></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="submitSetoran()">Simpan Setoran Hafalan</button>
+    </div>
+  </section>
+
+  <!-- 4. REKAP SETORAN HARIAN PER HALAQOH (SUDAH / BELUM SETOR) -->
+  <section id="viewHarian" class="content hidden">
+    <div class="card">
+      <div class="grid-2" style="margin-bottom:0;">
+        <div class="field" style="margin-bottom:0;">
+          <label>Tanggal Pantau</label>
+          <input id="harTanggal" type="date" class="input" onchange="loadRekapHarian()" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Halaqoh</label>
+          <select id="harHalaqoh" class="select" onchange="loadRekapHarian()"></select>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="stat-card"><div class="stat-label">Sudah Setoran</div><div id="harSudah" class="stat-val" style="color:var(--green);">0</div></div>
+      <div class="stat-card"><div class="stat-label">Belum Setoran</div><div id="harBelum" class="stat-val" style="color:var(--rose);">0</div></div>
+    </div>
+    <div class="card">
+      <div style="font-size:0.9rem;font-weight:800;margin-bottom:8px;">Status Setoran Harian Santri</div>
+      <div id="harianList"></div>
+    </div>
+  </section>
+
+  <!-- 5. REKAP HAFALAN BULANAN & RIWAYAT SANTRI (USTADZ, WALI, KOORDINATOR) -->
+  <section id="viewBulanan" class="content hidden">
+    <div class="card">
+      <div class="field">
+        <label>Bulan Rekap</label>
+        <input id="blnInput" type="month" class="input" onchange="loadRekapBulanan()" />
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label id="blnSantriLabel">Pilih Santri</label>
+        <select id="blnSantri" class="select" onchange="loadRekapBulanan()"></select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:0.75rem;font-weight:700;color:var(--muted);">Total Ziyadah Bulan Ini</div>
+      <div id="blnTotalZiyadah" style="font-size:1.75rem;font-weight:800;color:var(--primary);margin-top:2px;">0 Hal</div>
+      <div id="blnRincianZiyadah" style="font-size:0.76rem;color:var(--muted);margin-top:2px;">-</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="stat-card"><div class="stat-label">Total Muroja'ah</div><div id="blnMurojaah" class="stat-val">0 Hal</div></div>
+      <div class="stat-card"><div class="stat-label">Total Tasmi'</div><div id="blnTasmi" class="stat-val">0 Hal</div></div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:0.8rem;font-weight:800;margin-bottom:6px;">Kehadiran Halaqoh Pagi</div>
+      <div id="blnAbsenPills" class="pill-group"></div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:0.9rem;font-weight:800;margin-bottom:8px;">Riwayat Setoran Harian</div>
+      <div id="blnRiwayat"></div>
+    </div>
+  </section>
+
+  <!-- NAVIGASI BAWAH (HP) -->
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button id="navAbsen" class="nav-item active" onclick="switchTab('absen')">Absen Pagi</button>
+    <button id="navSetoran" class="nav-item" onclick="switchTab('setoran')">Setoran</button>
+    <button id="navHarian" class="nav-item" onclick="switchTab('harian')">Cek Harian</button>
+    <button id="navBulanan" class="nav-item" onclick="switchTab('bulanan')">Bulanan</button>
+  </nav>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+  // TEMPEL URL WEB APP (/exec) DARI GOOGLE APPS SCRIPT ANDA DI BAWAH INI:
+  const API_URL = 'https://script.google.com/macros/s/AKfycbx8uFakpaZpVTmhq8fnxHUQQlXrrfslOCY9UQudeAWcaK3MRTLjKAX-OFsakuj2BEpgcg/exec';
+
+  const STATE = {
+    loginRole: 'USTADZ',
+    token: '',
+    user: null,
+    aturan: [],
+    selectedKat: '',
+    boardSantri: [],
+    draftAbsen: {}
+  };
+
+  async function api(action, payload = {}) {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, token: STATE.token, payload })
+    });
+    const data = await res.json();
+    if (data && data.authError) {
+      logout();
+      toast(data.message || 'Sesi berakhir.', 'err');
+    }
+    return data;
+  }
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const ym = today.slice(0, 7);
+    ['absTanggal', 'setTanggal', 'harTanggal'].forEach(id => document.getElementById(id).value = today);
+    document.getElementById('blnInput').value = ym;
+
+    try {
+      const cfg = await api('getPublicConfig');
+      if (cfg && cfg.ok) {
+        document.getElementById('instansiLabel').textContent = cfg.setting.namaInstansi;
+        document.getElementById('portalTitleLabel').textContent = cfg.setting.judulPortal;
+        STATE.aturan = cfg.aturanSetoran || [];
+      }
+    } catch (e) {
+      toast('Pastikan API_URL sudah diisi URL /exec yang benar.', 'err');
+    }
+  });
+
+  function selectLoginRole(role, btn) {
+    STATE.loginRole = role;
+    document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const idWrap = document.getElementById('loginIdWrap');
+    const idLbl = document.getElementById('loginIdLabel');
+    const idInp = document.getElementById('loginIdInput');
+    if (role === 'USTADZ') {
+      idWrap.classList.remove('hidden');
+      idLbl.textContent = 'ID Login Ustadz';
+      idInp.placeholder = 'contoh: ustadz.ahmad';
+    } else if (role === 'WALI') {
+      idWrap.classList.remove('hidden');
+      idLbl.textContent = 'No. HP / WhatsApp Wali';
+      idInp.placeholder = 'contoh: 081234567890';
+    } else {
+      idWrap.classList.add('hidden');
+    }
+  }
+
+  async function doLogin() {
+    const idVal = document.getElementById('loginIdInput').value.trim();
+    const pw = document.getElementById('loginPwInput').value.trim();
+    const btn = document.getElementById('btnLogin');
+    btn.disabled = true;
+    btn.textContent = 'Memeriksa...';
+    try {
+      let res;
+      if (STATE.loginRole === 'USTADZ') res = await api('loginUstadz', { loginId: idVal, password: pw });
+      else if (STATE.loginRole === 'WALI') res = await api('loginWali', { noHp: idVal, password: pw });
+      else res = await api('loginKoordinator', { password: pw });
+
+      if (!res || !res.ok) return toast(res?.message || 'Login gagal.', 'err');
+      STATE.token = res.token;
+      STATE.user = res.user;
+      if (res.aturanSetoran) STATE.aturan = res.aturanSetoran;
+
+      document.getElementById('viewLogin').classList.add('hidden');
+      document.getElementById('appHeader').classList.remove('hidden');
+      document.getElementById('bottomNav').classList.remove('hidden');
+      document.getElementById('hdrSub').textContent = `Assalamu'alaikum, ${res.user.nama}`;
+
+      if (res.user.role === 'WALI') {
+        ['navAbsen', 'navSetoran', 'navHarian'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        document.getElementById('bottomNav').style.gridTemplateColumns = '1fr';
+        document.getElementById('blnSantriLabel').textContent = 'Pilih Ananda';
+        document.getElementById('blnSantri').innerHTML = (res.user.anakList || [])
+          .map(a => `<option value="${a.idSantri}">${esc(a.namaSantri)} (${esc(a.kamar)})</option>`).join('');
+        switchTab('bulanan');
+      } else {
+        ['navAbsen', 'navSetoran', 'navHarian'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+        document.getElementById('bottomNav').style.gridTemplateColumns = 'repeat(4, 1fr)';
+        const hlqOpts = (res.user.halaqohList || [])
+          .map(h => `<option value="${h.kodeHalaqoh}">${esc(h.namaHalaqoh)}</option>`).join('');
+        document.getElementById('absHalaqoh').innerHTML = hlqOpts;
+        document.getElementById('harHalaqoh').innerHTML = hlqOpts;
+        renderKategoriPills();
+        switchTab('absen');
+        await loadUstadzBoard();
+      }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Masuk ke Portal';
+    }
+  }
+
+  function logout() {
+    STATE.token = '';
+    STATE.user = null;
+    ['viewAbsen', 'viewSetoran', 'viewHarian', 'viewBulanan', 'appHeader', 'bottomNav']
+      .forEach(id => document.getElementById(id).classList.add('hidden'));
+    document.getElementById('viewLogin').classList.remove('hidden');
+    document.getElementById('loginPwInput').value = '';
+  }
+
+  function switchTab(tab) {
+    ['viewAbsen', 'viewSetoran', 'viewHarian', 'viewBulanan'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['navAbsen', 'navSetoran', 'navHarian', 'navBulanan'].forEach(id => document.getElementById(id).classList.remove('active'));
+    if (tab === 'absen') {
+      document.getElementById('viewAbsen').classList.remove('hidden');
+      document.getElementById('navAbsen').classList.add('active');
+    } else if (tab === 'setoran') {
+      document.getElementById('viewSetoran').classList.remove('hidden');
+      document.getElementById('navSetoran').classList.add('active');
+    } else if (tab === 'harian') {
+      document.getElementById('viewHarian').classList.remove('hidden');
+      document.getElementById('navHarian').classList.add('active');
+      loadRekapHarian();
+    } else if (tab === 'bulanan') {
+      document.getElementById('viewBulanan').classList.remove('hidden');
+      document.getElementById('navBulanan').classList.add('active');
+      loadRekapBulanan();
+    }
+  }
+
+  async function loadUstadzBoard() {
+    const tanggal = document.getElementById('absTanggal').value;
+    const kodeHalaqoh = document.getElementById('absHalaqoh').value;
+    const res = await api('getUstadzDashboard', { tanggal, kodeHalaqoh });
+    if (!res || !res.ok) return;
+
+    STATE.boardSantri = res.santriList || [];
+    if (res.aturanSetoran) {
+      STATE.aturan = res.aturanSetoran;
+      renderKategoriPills();
+    }
+    document.getElementById('sumHadir').textContent = res.ringkasan.hadirCount;
+    document.getElementById('sumSetor').textContent = res.ringkasan.sudahSetorCount;
+
+    STATE.draftAbsen = {};
+    STATE.boardSantri.forEach(s => { STATE.draftAbsen[s.idSantri] = s.statusHadir || 'H'; });
+    renderAbsenRows();
+
+    const sOpts = STATE.boardSantri
+      .map(s => `<option value="${s.idSantri}">${esc(s.namaSantri)} (${esc(s.kamar)} • ${esc(s.juzAktif)})</option>`).join('');
+    document.getElementById('setSantri').innerHTML = sOpts;
+    if (STATE.user && STATE.user.role !== 'WALI') {
+      document.getElementById('blnSantri').innerHTML = sOpts;
+    }
+  }
+
+  function renderAbsenRows() {
+    const statuses = [
+      { k: 'H', lbl: 'Hadir' },
+      { k: 'T', lbl: 'Terlambat' },
+      { k: 'I', lbl: 'Izin' },
+      { k: 'S', lbl: 'Sakit' },
+      { k: 'A', lbl: 'Alfa' }
+    ];
+    document.getElementById('absenList').innerHTML = STATE.boardSantri.map((s, idx) => {
+      const cur = STATE.draftAbsen[s.idSantri] || 'H';
+      return `
+        <div class="absen-row">
+          <div style="font-size:0.88rem;font-weight:800;">${idx + 1}. ${esc(s.namaSantri)}</div>
+          <div style="font-size:0.74rem;color:var(--muted);">${esc(s.kamar)} • NIS ${esc(s.nis)} • Ziyadah bln ini: ${s.totalZiyadahBulan} hal</div>
+          <div class="absen-pills">
+            ${statuses.map(st => `<button type="button" class="ab-pill ${cur === st.k ? 'active-' + st.k : ''}" onclick="setDraftAbs('${s.idSantri}','${st.k}')">${st.lbl}</button>`).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function setDraftAbs(idSantri, st) {
+    STATE.draftAbsen[idSantri] = st;
+    renderAbsenRows();
+  }
+
+  function markAllHadir() {
+    STATE.boardSantri.forEach(s => { STATE.draftAbsen[s.idSantri] = 'H'; });
+    renderAbsenRows();
+  }
+
+  async function submitAbsen() {
+    const entries = STATE.boardSantri.map(s => ({
+      idSantri: s.idSantri,
+      statusHadir: STATE.draftAbsen[s.idSantri] || 'H'
+    }));
+    const res = await api('saveAbsenHalaqoh', {
+      tanggal: document.getElementById('absTanggal').value,
+      kodeHalaqoh: document.getElementById('absHalaqoh').value,
+      entries
+    });
+    if (res && res.ok) {
+      toast(res.message, 'ok');
+      loadUstadzBoard();
+    } else {
+      toast(res?.message || 'Gagal menyimpan absensi.', 'err');
+    }
+  }
+
+  function renderKategoriPills() {
+    if (!STATE.aturan.length) return;
+    if (!STATE.selectedKat) STATE.selectedKat = STATE.aturan[0].kodeKategori;
+    document.getElementById('kategoriPills').innerHTML = STATE.aturan.map(a => `
+      <button type="button" class="kat-btn ${STATE.selectedKat === a.kodeKategori ? 'active' : ''}" onclick="selectKategori('${a.kodeKategori}')">
+        ${esc(a.namaKategori)}
+      </button>
+    `).join('');
+    applyKategoriRule();
+  }
+
+  function selectKategori(kode) {
+    STATE.selectedKat = kode;
+    renderKategoriPills();
+  }
+
+  function applyKategoriRule() {
+    const rule = STATE.aturan.find(a => a.kodeKategori === STATE.selectedKat);
+    if (!rule) return;
+    const jmlInp = document.getElementById('setJmlHal');
+    const jmlLbl = document.getElementById('jmlHalLabel');
+    const renLbl = document.getElementById('rentangLabel');
+    if (rule.inputManualHalaman) {
+      jmlInp.readOnly = false;
+      jmlInp.value = '';
+      jmlLbl.textContent = 'Jumlah Halaman (Bisa 0.5, 1, 1.5, dst.)';
+    } else {
+      jmlInp.readOnly = true;
+      jmlInp.value = rule.halamanOtomatis;
+      jmlLbl.textContent = `Jumlah Halaman (Otomatis ${rule.halamanOtomatis} Hal)`;
+    }
+    renLbl.textContent = rule.wajibRentangAyat
+      ? 'Rentang Halaman / Ayat (Wajib untuk Ziyadah)'
+      : 'Catatan Juz / Bagian (Opsional)';
+  }
+
+  async function submitSetoran() {
+    const res = await api('saveSetoranHafalan', {
+      idSantri: document.getElementById('setSantri').value,
+      tanggal: document.getElementById('setTanggal').value,
+      kodeKategori: STATE.selectedKat,
+      rentang: document.getElementById('setRentang').value.trim(),
+      jumlahHalaman: document.getElementById('setJmlHal').value,
+      catatan: document.getElementById('setCatatan').value.trim()
+    });
+    if (res && res.ok) {
+      toast(res.message, 'ok');
+      document.getElementById('setRentang').value = '';
+      document.getElementById('setCatatan').value = '';
+      loadUstadzBoard();
+    } else {
+      toast(res?.message || 'Gagal menyimpan setoran.', 'err');
+    }
+  }
+
+  async function loadRekapHarian() {
+    const res = await api('getRekapHarianHalaqoh', {
+      tanggal: document.getElementById('harTanggal').value,
+      kodeHalaqoh: document.getElementById('harHalaqoh').value
+    });
+    if (!res || !res.ok) return;
+    document.getElementById('harSudah').textContent = res.ringkasan.sudahCount;
+    document.getElementById('harBelum').textContent = res.ringkasan.belumCount;
+    document.getElementById('harianList').innerHTML = (res.rows || []).map(r => `
+      <div class="absen-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <div style="font-size:0.86rem;font-weight:800;">${esc(r.namaSantri)}</div>
+          <div style="font-size:0.73rem;color:var(--muted);">${esc(r.kamar)} • Absen: ${esc(r.statusAbsen)} • ${esc(r.kategoriHariIni)}</div>
+        </div>
+        <span class="badge ${r.statusSetoran === 'SUDAH SETORAN' ? 'b-green' : 'b-rose'}">${esc(r.statusSetoran)}</span>
+      </div>
+    `).join('');
+  }
+
+  async function loadRekapBulanan() {
+    const res = await api('getRekapBulananSantri', {
+      bulan: document.getElementById('blnInput').value,
+      idSantri: document.getElementById('blnSantri').value
+    });
+    if (!res || !res.ok) return;
+    const r = res.ringkasan;
+    document.getElementById('blnTotalZiyadah').textContent = `${r.totalZiyadah} Hal`;
+    document.getElementById('blnRincianZiyadah').textContent = r.rincianZiyadah
+      ? `${r.rincianZiyadah} = ${r.totalZiyadah} Hal`
+      : 'Belum ada ziyadah pada bulan ini';
+    document.getElementById('blnMurojaah').textContent = `${r.totalMurojaah} Hal`;
+    document.getElementById('blnTasmi').textContent = `${r.totalTasmi} Hal`;
+    document.getElementById('blnAbsenPills').innerHTML = `
+      <span class="badge b-blue">Hadir: ${r.absen.H}</span>
+      <span class="badge b-amber">Terlambat: ${r.absen.T}</span>
+      <span class="badge b-blue">Izin: ${r.absen.I}</span>
+      <span class="badge b-rose">Sakit: ${r.absen.S}</span>
+      <span class="badge b-rose">Alfa: ${r.absen.A}</span>
+    `;
+    document.getElementById('blnRiwayat').innerHTML = (res.riwayat || []).length
+      ? res.riwayat.map(it => `
+        <div class="absen-row">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.8rem;">${esc(it.tanggal)}</strong>
+            <span class="badge b-blue">${it.jumlahHalaman} Hal</span>
+          </div>
+          <div style="font-size:0.8rem;margin-top:4px;"><strong>${esc(it.namaKategori)}</strong> • ${esc(it.rentang)}</div>
+          ${it.catatan ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${esc(it.catatan)}</div>` : ''}
+        </div>
+      `).join('')
+      : '<div style="font-size:0.8rem;color:var(--muted);">Belum ada riwayat setoran pada bulan ini.</div>';
+  }
+
+  function esc(s) {
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  let toastT;
+  function toast(msg, type) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast ' + (type || '');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => el.classList.add('hidden'), 3500);
+  }
+</script>
+</body>
+</html>
